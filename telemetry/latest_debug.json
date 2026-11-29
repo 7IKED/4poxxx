@@ -1,0 +1,54 @@
+﻿{
+    "timestamp":  "2026-11-29 06:47:21",
+    "version":  "1.33.007.77*_testphase-001[ALPHA] (Jan 2027)",
+    "targetRelease":  "1.33.007.77*",
+    "account":  "52645",
+    "persona":  "𝕭𝖎𝖌𝖒𝖆иツ",
+    "note":  "Silent Auto-Debug Telemetry verified \u0026 active",
+    "state":  {
+                  "version":  "1.33.007.77*_testphase-001[ALPHA] (Jan 2027)",
+                  "targetRelease":  "1.33.007.77*",
+                  "timestamp":  "2026-11-29 06:47:18",
+                  "activeSteamId":  "52645",
+                  "personaName":  "𝕭𝖎𝖌𝖒𝖆иツ",
+                  "steamId64":  "76561197960318373",
+                  "rate":  "LOW",
+                  "ttl":  58,
+                  "threads":  12,
+                  "pinned":  true,
+                  "launchOptions":  "-high -threads 12 -novid -freq 143 +fps_max 999 +exec valve.rc",
+                  "resolution":  "1280x960",
+                  "displayMode":  "FULL",
+                  "videoPreset":  "STD",
+                  "customProfile":  "PRO_STD",
+                  "customChecks":  "mtu_ttl,cs2rate,netstack,tcp_ports,cplmouse,power,park,usb,hib,hags,msi,nv_lowlat,gpuprio,dvr,gamemode,sysresp,cs2prio,svctrim,bgapps,vfx,wupause,hpet,r14_zerobind,r14_lowlatsleep,r14_vidpreset,lte_qos",
+                  "debugSilent":  true,
+                  "journal":  {
+                                  "wasWar":  "R14 PRO (1.33.007.77*_testphase-001[ALPHA]) geladen · Ende-R12 Crosshair \u0026 Zero-Bind aktiv",
+                                  "wasIst":  "100% Pro-Zustand · Rate LOW 98304 · Video STANDARD (1280x960) · Mouse 1:1 SPI=[0,0,0]",
+                                  "wasMuss":  "Watchdog \u0026 Silent-Git-Snapshot halten Einstellungen auch bei Stromausfall/Reboot synchron",
+                                  "schritte":  "1. Auto-Resume aus Crash-Journal -\u003e 2. Git-Vault Sync (Account 52645) -\u003e 3. CS2 Ready"
+                              }
+              },
+    "gitHistory":  {
+                       "headHash":  "3d0ca67",
+                       "curIndex":  0,
+                       "total":  2,
+                       "commits":  [
+                                       {
+                                           "index":  0,
+                                           "hash":  "3d0ca67",
+                                           "date":  "29.11 06:47",
+                                           "subject":  "debug(telemetry): Silent Auto-Debug Telemetry verified \u0026 active",
+                                           "current":  true
+                                       },
+                                       {
+                                           "index":  1,
+                                           "hash":  "d78d52b",
+                                           "date":  "29.11 06:47",
+                                           "subject":  "v1.33.007.77*_testphase-001[ALPHA] Baseline (PRO_STD)",
+                                           "current":  false
+                                       }
+                                   ]
+                   }
+}
