@@ -1,0 +1,23 @@
+{
+  "name": "leeted-nano-app",
+  "version": "1.33.7-alpha.1",
+  "releaseVersion": "1.33.007.77*_testphase-001[ALPHA]",
+  "targetRelease": "Januar 2027 (1.33.007.77*)",
+  "description": "LEETED™ NANO APP — CS2 R14 PRO Executive Telemetry, In-Game Settings Terminal & APK/PWA/CLI Companion (installable via npm, git, dmc, APK or Smart QR Code).",
+  "main": "tablet-server.js",
+  "bin": {
+    "leeted-nano": "./bin/leeted-nano.js",
+    "dmc": "./bin/dmc.js"
+  },
+  "scripts": {
+    "start": "node tablet-server.js",
+    "dmc": "node ./bin/dmc.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/7IKED/4poxxx.git"
+  },
+  "keywords": ["leeted", "cs2", "r14", "dkz", "nano-app", "dmc", "apk", "esports"],
+  "author": "777 (DEVKiTZ™ x LEETED™)",
+  "license": "MIT"
+}

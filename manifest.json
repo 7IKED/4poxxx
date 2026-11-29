@@ -1,0 +1,22 @@
+{
+  "name": "LEETED™ NANO APP (1.33.007.77*_testphase-001[ALPHA])",
+  "short_name": "LEETED NANO",
+  "description": "LEETED™ NANO APP — CS2 R14 PRO In-Game Settings, App Engine & System Kernel Companion. Release: Januar 2027 (1.33.007.77*).",
+  "start_url": "./index.html?source=pwa",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060608",
+  "theme_color": "#fa1e4e",
+  "icons": [
+    {
+      "src": "https://api.qrserver.com/v1/create-qr-code/?size=192x192&color=fa1e4e&bgcolor=060608&data=https%3A%2F%2F7iked.github.io%2F4poxxx%2F",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://api.qrserver.com/v1/create-qr-code/?size=512x512&color=fa1e4e&bgcolor=060608&data=https%3A%2F%2F7iked.github.io%2F4poxxx%2F",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

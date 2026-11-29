@@ -1,11 +1,27 @@
-﻿# ⚡ [HIER KLICKEN: 4poxxx_CS2_RESCUE.bat DIREKT HERUNTERLADEN (DIRECT DOWNLOAD)](https://github.com/7IKED/4poxxx/releases/download/v1.33.7/4poxxx_CS2_RESCUE.bat)
+﻿# ⚡ [1. DIREKT-DOWNLOAD: 4poxxx_CS2_RESCUE.bat (WIN 10 & WIN 11)](https://github.com/7IKED/4poxxx/releases/download/v1.33.007.77-alpha001/4poxxx_CS2_RESCUE.bat)
+# 📱 [2. DIREKT-DOWNLOAD: LEETED NANO APP (.APK FÜR ANDROID / TABLET)](https://github.com/7IKED/4poxxx/releases/download/v1.33.007.77-alpha001/LEETED_NANO_APP_v1.33.007.77_alpha001.apk)
+# 🌐 [3. LEETED NANO APP LIVE ÖFFNEN (SMART-QR / WEB-APP / APPSTORE FALLBACK)](https://7iked.github.io/4poxxx/?qr=1)
 
-> 📦 **Alternativ als ZIP:** **[LEETED_1337_4poxxx_RESCUE_BAT.zip Direkt-Download](https://github.com/7IKED/4poxxx/releases/download/v1.33.7/LEETED_1337_4poxxx_RESCUE_BAT.zip)**
+> **Version:** 1.33.007.77*_testphase-001[ALPHA] (Jan 2027) · **Ab Januar 2027 Full Release überall findbar als:** **1.33.007.77***
 
 ---
 
-## 🛡️ LTD 1337 — 4poxxx (Windows 10 & 11 CS2 Rescue, Netcode, CPLMouseFix & 3x Steam Cache Cleaner)
+## 📲 LEETED™ NANO APP — Installation über APK, 
+pm, git, dmc oder Smart QR-Code
 
-1. **Oben auf den Download-Link klicken** -> 4poxxx_CS2_RESCUE.bat wird sofort heruntergeladen.
-2. **Doppelklick auf 4poxxx_CS2_RESCUE.bat** (startet sich automatisch als Administrator).
-3. Repariert verstelltes Windows 10 / 11, leert alle 3 Steam- & CS2-Caches, setzt CPLMouseFix 1:1 Linear Hex ([0,0,0]) und den CS2 Pro-Netcode.
+- **Smart QR-Code / Browser:** https://7iked.github.io/4poxxx/?qr=1 *(Öffnet automatisch die LEETED NANO APP — falls nicht vorhanden, wird direkt der AppStore / WebApp-Installer oder der GitHub APK-Download als Alternative angeboten!)*
+- **Über 
+pm / 
+px:**
+  ```bash
+  npx github:7IKED/4poxxx
+  npm i -g github:7IKED/4poxxx
+  ```
+- **Über git:**
+  ```bash
+  git clone https://github.com/7IKED/4poxxx.git && cd 4poxxx && npm start
+  ```
+- **Über dmc (DEVKiTZ™ Mobile & Module Controller):**
+  ```bash
+  dmc install leeted-nano
+  ```
