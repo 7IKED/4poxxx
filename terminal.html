@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="matrix">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#060608">
+<title>LEETED™ R14 PRO — CS2 IN-GAME SETTINGS TERMINAL (TABLET COMPANION)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #060608;
+    --surface-1: #0c0c10;
+    --surface-2: #13131a;
+    --surface-3: #1b1b24;
+    --fg-1: #f6f6f7;
+    --fg-2: #c9c9d0;
+    --fg-3: #828290;
+    --accent: #fa1e4e;
+    --acc-rgb: 250, 30, 78;
+    --accent-soft: rgba(250, 30, 78, 0.14);
+    --glow: 0 0 18px rgba(250, 30, 78, 0.5);
+    --border-1: rgba(255, 255, 255, 0.11);
+    --border-2: rgba(250, 30, 78, 0.45);
+    --ok: #00d084;
+    --ok-soft: rgba(0, 208, 132, 0.14);
+    --warn: #ffb800;
+    --warn-soft: rgba(255, 184, 0, 0.15);
+    --err: #ff3b5c;
+    --info: #55acee;
+    --info-soft: rgba(85, 172, 238, 0.15);
+    --lgreen: #adf24c;
+    --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    --cut-s: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  [data-theme="matrix"] {
+    --bg: #060608;
+    --surface-1: #0b0d0b;
+    --surface-2: #111511;
+    --surface-3: #171d17;
+    --fg-1: #f6f6f7;
+    --fg-2: #d2dcd2;
+    --fg-3: #7f947f;
+    --accent: #b6ff00;
+    --acc-rgb: 182, 255, 0;
+    --accent-soft: rgba(182, 255, 0, 0.14);
+    --glow: 0 0 20px rgba(182, 255, 0, 0.65), 0 0 4px rgba(230, 255, 90, 0.85);
+    --border-1: rgba(182, 255, 0, 0.18);
+    --border-2: rgba(182, 255, 0, 0.55);
+  }
+  [data-theme="light"] {
+    --bg: #f4f4f6;
+    --surface-1: #ffffff;
+    --surface-2: #ebebf0;
+    --surface-3: #e0e0e8;
+    --fg-1: #0e0e10;
+    --fg-2: #2c2c35;
+    --fg-3: #646472;
+    --accent: #c80a36;
+    --acc-rgb: 200, 10, 54;
+    --accent-soft: rgba(200, 10, 54, 0.11);
+    --glow: 0 0 14px rgba(200, 10, 54, 0.25);
+    --border-1: rgba(14, 14, 16, 0.14);
+    --border-2: rgba(200, 10, 54, 0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--bg);
+    color: var(--fg-1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  /* Scanline Terminal Backdrop */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.16) 3px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Top Header Bar */
+  .term-hdr {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(6, 6, 8, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-2);
+    padding: 10px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  [data-theme="light"] .term-hdr { background: rgba(244, 244, 246, 0.94); }
+
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-badge {
+    background: var(--accent);
+    color: #060608;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 4px 9px;
+    clip-path: var(--cut-s);
+    box-shadow: var(--glow);
+  }
+  .brand-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-size: 10.5px;
+    color: var(--fg-3);
+  }
+
+  .hdr-ctrls {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  .lt-seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    overflow: hidden;
+  }
+  .lt-seg button {
+    background: transparent;
+    border: none;
+    color: var(--fg-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lt-seg button.on {
+    background: var(--accent);
+    color: #060608;
+    box-shadow: var(--glow);
+  }
+
+  .lt-btn {
+    background: var(--surface-2);
+    color: var(--fg-1);
+    border: none;
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .lt-btn:active { transform: translateY(1px); }
+  .lt-btn.pri {
+    background: var(--accent);
+    color: #060608;
+    box-shadow: var(--glow);
+  }
+
+  /* Live Status Strip */
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--surface-1);
+    border-bottom: 1px solid var(--border-1);
+  }
+  .stat-pill {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    padding: 7px 10px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .stat-pill .lbl {
+    font-size: 10px;
+    color: var(--fg-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .stat-pill .val {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .led {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+  }
+  .led.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+  .led.acc { background: var(--accent); box-shadow: var(--glow); }
+
+  /* Navigation Tabs (Touch-friendly for Tablet) */
+  .tab-bar {
+    display: flex; gap: 6px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-1);
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1 0 auto;
+    background: var(--surface-1);
+    color: var(--fg-2);
+    border: none;
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent), var(--glow);
+  }
+
+  /* Search / Command Prompt Bar */
+  .cmd-bar {
+    padding: 10px 14px 4px;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .cmd-input-wrap {
+    flex: 1;
+    display: flex; align-items: center;
+    background: var(--surface-1);
+    box-shadow: inset 0 0 0 1px var(--border-2);
+    clip-path: var(--cut-s);
+    padding: 0 12px;
+  }
+  .cmd-prompt {
+    color: var(--accent);
+    font-weight: 800;
+    margin-right: 8px;
+    user-select: none;
+  }
+  .cmd-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--fg-1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 9px 0;
+  }
+
+  /* Main Content Container */
+  .container {
+    padding: 10px 14px 70px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.on { display: block; }
+
+  /* Terminal Section Box */
+  .term-box {
+    background: var(--surface-1);
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .term-box-hdr {
+    background: var(--surface-2);
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border-1);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .term-box-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .term-box-meta {
+    font-size: 11px;
+    color: var(--fg-3);
+  }
+  .term-box-body {
+    padding: 12px 14px;
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 12px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  /* Keybind Terminal Rows */
+  .bind-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .bind-table th, .bind-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-1);
+    vertical-align: middle;
+  }
+  .bind-table th {
+    font-size: 10.5px;
+    color: var(--fg-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(255,255,255,0.02);
+  }
+  .bind-table tr:hover td {
+    background: var(--accent-soft);
+  }
+  .k-badge {
+    display: inline-block;
+    background: var(--surface-3);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-2);
+    clip-path: var(--cut-s);
+    padding: 3px 8px;
+    font-weight: 800;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .cmd-tag {
+    color: var(--ok);
+    font-size: 11.5px;
+    background: var(--ok-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  /* Interactive 0/1/2 Option Cards */
+  .opt-card {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    padding: 11px 12px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    transition: all 0.15s ease;
+  }
+  .opt-card.active-opt {
+    box-shadow: inset 0 0 0 1px var(--border-2);
+  }
+  .opt-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  }
+  .opt-name {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: var(--fg-1);
+  }
+  .opt-code {
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    clip-path: var(--cut-s);
+    white-space: nowrap;
+  }
+  .opt-desc {
+    font-size: 11.5px;
+    color: var(--fg-2);
+  }
+  .opt-info {
+    font-size: 10.5px;
+    color: var(--fg-3);
+    border-top: 1px dashed var(--border-1);
+    padding-top: 6px;
+  }
+
+  /* Interactive J-Sens & Arrow Layer Simulator */
+  .j-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    align-items: center;
+  }
+  .sens-ladder {
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .sens-step {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .sens-step.on {
+    background: var(--accent);
+    color: #060608;
+    box-shadow: var(--glow);
+    font-weight: 900;
+  }
+  .arrow-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .arr-btn {
+    background: var(--surface-2);
+    color: var(--fg-1);
+    box-shadow: inset 0 0 0 1px var(--border-2);
+    clip-path: var(--cut-s);
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .arr-btn:active, .arr-btn.on {
+    background: var(--accent);
+    color: #060608;
+    box-shadow: var(--glow);
+  }
+  .arr-btn b { font-size: 15px; }
+  .arr-btn span { font-size: 10px; opacity: 0.85; }
+
+  /* Crosshair Canvas Preview Cards */
+  .ch-card {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-1);
+    clip-path: var(--cut-s);
+    padding: 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ch-card.on {
+    box-shadow: inset 0 0 0 1.5px var(--accent), var(--glow);
+  }
+  .ch-preview {
+    height: 110px;
+    background: radial-gradient(circle at center, #252a2e 0%, #101214 100%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    clip-path: var(--cut-s);
+    border: 1px solid var(--border-1);
+    overflow: hidden;
+  }
+
+  /* Raw Console Output Pre */
+  .console-pre {
+    background: #050605;
+    color: var(--accent);
+    padding: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-x: auto;
+    box-shadow: inset 0 0 0 1px var(--border-2);
+    clip-path: var(--cut-s);
+    white-space: pre-wrap;
+  }
+
+  /* Bottom Ticker */
+  .ticker {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(6, 6, 8, 0.95);
+    border-top: 1px solid var(--border-2);
+    display: flex; align-items: center;
+    height: 32px;
+    font-size: 11px;
+  }
+  .ticker-tag {
+    background: var(--accent);
+    color: #060608;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    padding: 0 12px;
+    height: 100%;
+    display: flex; align-items: center;
+    letter-spacing: 0.08em;
+  }
+  .ticker-body {
+    padding: 0 14px;
+    color: var(--fg-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Toast Notification */
+  #toastHost {
+    position: fixed; bottom: 44px; right: 14px; z-index: 200;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .toast {
+    background: var(--surface-2);
+    color: var(--fg-1);
+    box-shadow: inset 0 0 0 1.5px var(--accent), var(--glow);
+    clip-path: var(--cut-s);
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tab-btn { padding: 9px 11px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP TERMINAL HEADER -->
+<header class="term-hdr">
+  <div class="brand">
+    <span class="brand-badge">LTD 1337 · R14 PRO</span>
+    <div>
+      <div class="brand-title">CS2 IN-GAME SETTINGS TERMINAL</div>
+      <div class="brand-sub">// TABLET COMPANION · cfg/valve.rc → leeted/R14.cfg → user/user_options.cfg</div>
+    </div>
+  </div>
+  <div class="hdr-ctrls">
+    <div class="lt-seg" id="themeSeg">
+      <button onclick="setTheme('matrix')" class="on" data-th="matrix">MATRIX</button>
+      <button onclick="setTheme('dark')" data-th="dark">DUNKEL</button>
+      <button onclick="setTheme('light')" data-th="light">HELL</button>
+    </div>
+    <button class="lt-btn pri" onclick="toggleFullScreen()">⛶ VOLLBILD</button>
+  </div>
+</header>
+
+<!-- LIVE TELEMETRY STATUS STRIP -->
+<section class="status-strip">
+  <div class="stat-pill">
+    <span class="lbl">// START-SENS &amp; Y-SCALE</span>
+    <span class="val" id="stSens"><span class="led acc"></span>0.33 (ACT: 0.50) · Y=1.5</span>
+  </div>
+  <div class="stat-pill">
+    <span class="lbl">// STD &amp; ATTAX CROSSHAIR</span>
+    <span class="val"><span class="led"></span>ENDE R12 (A=255 · HALF)</span>
+  </div>
+  <div class="stat-pill">
+    <span class="lbl">// VIDEO-PRESET (143.99 Hz)</span>
+    <span class="val" id="stVideo"><span class="led"></span>STANDARD (1280×960)</span>
+  </div>
+  <div class="stat-pill">
+    <span class="lbl">// NETCODE &amp; EXTRA TICK</span>
+    <span class="val" id="stNet"><span class="led"></span>LOW 98304 · 0 TICKS</span>
+  </div>
+  <div class="stat-pill">
+    <span class="lbl">// STARTPARAMETER</span>
+    <span class="val"><span class="led acc"></span>FPS 999 · +exec valve.rc</span>
+  </div>
+</section>
+
+<!-- TOUCH NAVIGATION TABS -->
+<nav class="tab-bar">
+  <button class="tab-btn on" onclick="openTab('tabConsole', this)">[1] TASTE I / ALT+I TERMINAL</button>
+  <button class="tab-btn" onclick="openTab('tabBinds', this)">[2] ALLE TASTEN &amp; ALT-KOMBIS</button>
+  <button class="tab-btn" onclick="openTab('tabSens', this)">[3] TASTE J &amp; SENS-DECK</button>
+  <button class="tab-btn" onclick="openTab('tabOptions', this)">[4] USER_OPTIONS (0/1/2)</button>
+  <button class="tab-btn" onclick="openTab('tabCross', this)">[5] CROSSHAIRS (R12 &amp; HELLGRÜN)</button>
+  <button class="tab-btn" onclick="openTab('tabVideo', this)">[6] VIDEO &amp; LTE-NETCODE</button>
+</nav>
+
+<!-- GLOBAL SEARCH / CONSOLE FILTER -->
+<div class="cmd-bar">
+  <div class="cmd-input-wrap">
+    <span class="cmd-prompt">cs2://R14&gt;</span>
+    <input type="text" id="cmdSearch" class="cmd-input" placeholder="Suche nach Taste, Befehl, Alias oder Beschreibung (z.B. ALT+H, J, Graffiti, Crosshair, Sens, Rate)..." oninput="filterTerminal(this.value)">
+  </div>
+  <button class="lt-btn" onclick="document.getElementById('cmdSearch').value='';filterTerminal('')">× CLEAR</button>
+</div>
+
+<main class="container">
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: TASTE I (LIVE-INFO) & ALT+I (BEDIENUNGSANLEITUNG) TERMINAL     -->
+  <!-- ===================================================================== -->
+  <section id="tabConsole" class="tab-pane on">
+    <div class="grid-2">
+      <div class="term-box">
+        <div class="term-box-hdr">
+          <span class="term-box-title">// TASTE I (scancode12) — LIVE-INFO-STATUS DASHBOARD</span>
+          <button class="lt-btn" onclick="copyText('r14_info_open')">COPY: r14_info_open</button>
+        </div>
+        <div class="term-box-body">
+          <pre class="console-pre" id="liveInfoPre">================================================================================
+  LEETED R14 PRO -- LIVE-INFO-STATUS (TASTE I = INFO | ALT+I = ANLEITUNG)
+================================================================================
+>>> [J-PFEILTASTEN-EBENE: NORMAL (1. FUNKTION: TEAM-CHAT CALLS)] <<<
+>>> [AUSGEWAEHLT: BASIS-SENS 0.33 (START) | ACTION-SENS (+1 STUFE): 0.50 | Y-SCALE 1.5 FEST] <<<
+>>> [PFEIL RECHTS -> Q-ACTION-SENS: AUS (BASIS-SENS BEI Q)] <<<
+>>> [PFEIL LINKS  -> SPACE-ACTION-SENS: AUS (BASIS-SENS BEI SPACE)] <<<
+>>> [ALT+K WAFFENHAND: RECHTS (STANDARD) | GEWEHR=RECHTS, MESSER/NADES=LINKS] <<<
+>>> [ALT+H VIEWMODEL AKTIV: 1/3 JETZT/USER (cfg/user/moddleview/user_modelview.cfg)] <<<
+>>> [ALT+B SPACE-MODUS: NUR SPACE-WHEEL AKTIV (KEIN SPRUNG BEIM 1. DRUCK)] <<<
+>>> [SCHLEICHEN: NORMAL (HALTEN AUS)] <<<
+>>> [TASTE G GRAFFITI: AUS (opt_g_graffiti_0)] <<<
+>>> [STD CROSSHAIR: ENDE R12 STANDARD (HELLGRUEN | PUNKT OHNE TRANSPARENZ A=255 | HALBSCHATTEN | OHNE KREIS)] <<<
+================================================================================
+sensitivity = "0.330000"
+sensitivity_y_scale = "1.500000"
+rate = "98304" (LOW Anti-Bloat)
+cl_net_buffer_ticks = "0" (opt_extra_tick_0)
+cl_predict_kill_ragdolls = "false" (opt_ragdolls_kills_0)
+r_player_visibility_mode = "0" (opt_kontrast_verdeckung_0)
+================================================================================</pre>
+        </div>
+      </div>
+
+      <div class="term-box">
+        <div class="term-box-hdr">
+          <span class="term-box-title">// ALT + I — BEDIENUNGSANLEITUNG &amp; SETUP-VERWEISE</span>
+          <button class="lt-btn" onclick="copyText('r14_manual_open')">COPY: r14_manual_open</button>
+        </div>
+        <div class="term-box-body">
+          <pre class="console-pre">================================================================================
+  LEETED R14 PRO -- BEDIENUNGSANLEITUNG &amp; SETUP-VERWEISE (ALT + I)
+================================================================================
+  [1] SENS &amp; J-PFEILTASTEN (opt_j_arrow_mode_0/1 in user_options.cfg):
+      * Taste J       : Schaltet Pfeiltasten auf 2. Funktionsebene (Sens) + Konsole
+      * Pfeil HOCH/AB : Sens [AUS] &lt;-&gt; 0.25 &lt;-&gt; 0.33 &lt;-&gt; 0.50 &lt;-&gt; 0.66 &lt;-&gt; 0.75 &lt;-&gt; 1.00
+                        ([AUS] = Eigenes Crosshair bleibt auch beim Schiessen 100% fest!)
+      * Pfeil RECHTS  : Action-Sens fuer Taste Q AN/AUS (automatisch +1 Stufe!)
+      * Pfeil LINKS   : Action-Sens fuer Taste SPACE AN/AUS (automatisch +1 Stufe!)
+  [2] MOVEMENT, VIEWMODEL, WAFFENHAND &amp; GAMEPLAY-HOTKEYS:
+      * ALT + SHIFT   : Schleichen auf HALTEN | SPACE = Runmode | SHIFT/Schuss = Normal
+      * ALT + H       : Viewmodel wechseln (1. Jetzt/User -&gt; 2. Proview -&gt; 3. Trillview)
+      * ALT + K       : Waffenhand wechseln (Rechts &lt;-&gt; Links &amp; alle Wechsel geswitcht!)
+      * ALT + B       : Space Erst-Sprung beim 1. Druecken AN/AUS (Space-Wheel immer an)
+      * ALT + V       : Clutch-Mode Team-Mute AN/AUS | Taste M = Unsichtbarer Team-Mute
+      * Taste G       : Graffiti-Menue Auswahl | SPACE + G = Fast-Graffiti Instant-Spray
+      * MWHEELUP      : Aktuelle Waffe immer in der Hand behalten (kein Switch) + Reload
+      * Nach Kaufen   : Zieht automatisch Decoy oder Smoke (ohne Smoke/Decoy -&gt; Messer!)
+      * NUM-Taste     : Sendet 'say !allstar' im All-Chat (Allstar.gg Runden-Clip)
+  [3] SETUP-VERWEISE &amp; CFG-DATEIEN:
+      * Root-Einstieg : cfg/valve.rc (-high -threads 12 -novid -freq 143 +fps_max 999 +exec valve.rc)
+      * User 0/1/2    : cfg/user/user_options.cfg
+      * User Crosshair: cfg/user/user_crosshairs.cfg (Ende R12 Standard + user_ch1..5)
+      * User Modelview: cfg/user/moddleview/user_modelview.cfg
+================================================================================</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: ALLE TASTENBELEGUNGEN & KOMBINATIONEN                          -->
+  <!-- ===================================================================== -->
+  <section id="tabBinds" class="tab-pane">
+    <div class="term-box">
+      <div class="term-box-hdr">
+        <span class="term-box-title">// ALLE IN-GAME TASTENBELEGUNGEN &amp; ALT-/SPACE-KOMBINATIONEN (R14 PRO)</span>
+        <span class="term-box-meta">Tippe auf einen Befehl zum Kopieren</span>
+      </div>
+      <div class="term-box-body" style="padding:0">
+        <table class="bind-table" id="bindTable">
+          <thead>
+            <tr>
+              <th>TASTE / KOMBI</th>
+              <th>KATEGORIE</th>
+              <th>R14 ALIAS / BEFEHL</th>
+              <th>FUNKTION &amp; SUB-TICK VERHALTEN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="k-badge">MOUSE1</span></td><td>COMBAT</td><td><span class="cmd-tag" onclick="copyText('+cmf')">+cmf</span></td><td>Schießen + HUD Rot (`6`) + ATTAX Schuss-Crosshair + Beendet Schleichen-Halten &amp; Graffiti-Menü</td></tr>
+            <tr><td><span class="k-badge">MOUSE2</span></td><td>COMBAT</td><td><span class="cmd-tag" onclick="copyText('+attack2')">+attack2</span></td><td>Nativer Zoom / Scope / Silencer-Schutz</td></tr>
+            <tr><td><span class="k-badge">STRG / MOUSE3</span></td><td>MOVEMENT</td><td><span class="cmd-tag" onclick="copyText('+ctrl_duck')">+ctrl_duck</span></td><td>Sub-Tick-sicheres Ducken (`+duck` als 1. Token) + Audio-Schritt-Boost (`0.66`)</td></tr>
+            <tr><td><span class="k-badge">SHIFT</span></td><td>MOVEMENT</td><td><span class="cmd-tag" onclick="copyText('+speed')">+speed</span></td><td>Schleichen (`+sprint`) + Schritt-Boost (oder Beenden von `ALT+SHIFT` Schleichen-Halten)</td></tr>
+            <tr><td><span class="k-badge">ALT + SHIFT</span></td><td>MOVEMENT</td><td><span class="cmd-tag" onclick="copyText('opt_alt_sneak_hold_1')">r14_speed_down_alt</span></td><td>Schaltet Schleichen auf **HALTEN** um · Solange `SPACE` gehalten = **Runmode (Rennen)** · Erneut `SHIFT` oder Schuss = Reset!</td></tr>
+            <tr><td><span class="k-badge">SPACE</span></td><td>MOVEMENT</td><td><span class="cmd-tag" onclick="copyText('+qys')">+qys</span></td><td>Space-Wheel Bunnyhop (`mwheeldown`) + `K` frei für Discord-PTT + Runmode bei Sneak-Hold + Action-Sens Hook</td></tr>
+            <tr><td><span class="k-badge">ALT + B</span></td><td>MOVEMENT</td><td><span class="cmd-tag" onclick="copyText('r14_sp_jump_toggle')">r14_sp_jump_toggle</span></td><td>Schaltet **Space Erst-Sprung** beim 1. Drücken AN/AUS (Space-Wheel auf Mausrad bleibt immer aktiv)</td></tr>
+            <tr><td><span class="k-badge">MWHEELUP</span></td><td>COMBAT</td><td><span class="cmd-tag" onclick="copyText('+mwup_reload')">+mwup_reload</span></td><td>**Aktuelle Waffe bleibt garantiert in der Hand** (`q_cancel;item_cancel`) + Nachladen (`+reload`)</td></tr>
+            <tr><td><span class="k-badge">Q</span></td><td>COMBAT</td><td><span class="cmd-tag" onclick="copyText('+qyq')">+qyq</span></td><td>Quickswitch auf Pistole (mit gehaltenem `SPACE` = Messer) + optional Action-Sens (`+1 Stufe`)</td></tr>
+            <tr><td><span class="k-badge">E</span></td><td>UTILITY</td><td><span class="cmd-tag" onclick="copyText('+use_buy')">+use_buy</span></td><td>Benutzen/Defuse + Halten = Granate in Hand (`slot9/8/10/6/7`) · Loslassen = Decoy/Smoke vor Waffe</td></tr>
+            <tr><td><span class="k-badge">B</span></td><td>BUY / MOVE</td><td><span class="cmd-tag" onclick="copyText('+buy')">+buy</span></td><td>Sprung + Kaufmenü öffnen · Nach jedem Kauf automatisch **Decoy / Smoke / Messer** (`slot3;slot8;slot9`)</td></tr>
+            <tr><td><span class="k-badge">TASTE 3</span></td><td>UTILITY</td><td><span class="cmd-tag" onclick="copyText('r11_gnext')">r11_gnext</span></td><td>Granaten-Direktzyklus: **1. Flash (`slot7`) → 2. Smoke (`slot8`) → 3. HE (`slot6`)** auf `&lt;hand`</td></tr>
+            <tr><td><span class="k-badge">TASTE 4</span></td><td>UTILITY</td><td><span class="cmd-tag" onclick="copyText('r12_g4next')">r12_g4next</span></td><td>Granaten-Direktwechsel: **1. HE (`slot6`) ↔ 2. Molotov/Incendiary (`slot10`)** auf `&lt;hand`</td></tr>
+            <tr><td><span class="k-badge">TASTE 0 (OBEN)</span></td><td>UTILITY</td><td><span class="cmd-tag" onclick="copyText('+item_0')">+item_0</span></td><td>Kauft &amp; zieht direkt **Decoy (`slot9`)** und behält sie nach dem Loslassen in der Hand</td></tr>
+            <tr><td><span class="k-badge">CAPSLOCK</span></td><td>UTILITY</td><td><span class="cmd-tag" onclick="copyText('+dropbomb')">+dropbomb</span></td><td>Wirft sofort C4-Bombe ab (ohne C4 → automatischer Fallback auf Smoke/Decoy/Flash)</td></tr>
+            <tr><td><span class="k-badge">TASTE J</span></td><td>SENS / UI</td><td><span class="cmd-tag" onclick="copyText('+sens_j')">+sens_j</span></td><td>Schaltet Pfeiltasten auf **2. Funktionsebene (Sens-Steuerung)** + öffnet Konsole mit Status</td></tr>
+            <tr><td><span class="k-badge">TASTE I</span></td><td>TERMINAL</td><td><span class="cmd-tag" onclick="copyText('r14_info_open')">r14_info_open</span></td><td>Öffnet sofort das **Live-Info-Dashboard** in der CS2-Konsole</td></tr>
+            <tr><td><span class="k-badge">ALT + I</span></td><td>TERMINAL</td><td><span class="cmd-tag" onclick="copyText('r14_manual_open')">r14_manual_open</span></td><td>Öffnet die komplette **R14 PRO Bedienungsanleitung &amp; Setup-Verweise** in der Konsole</td></tr>
+            <tr><td><span class="k-badge">ALT + H</span></td><td>VIEWMODEL</td><td><span class="cmd-tag" onclick="copyText('r14_vm_cycle')">r14_vm_cycle</span></td><td>Wechselt Viewmodel: **1. Jetzt/User (`user_modelview.cfg`) → 2. Proview → 3. Trillview** (`H` allein = HUD-Farbe)</td></tr>
+            <tr><td><span class="k-badge">ALT + K</span></td><td>HAND-SIDE</td><td><span class="cmd-tag" onclick="copyText('r14_hand_toggle')">r14_hand_toggle</span></td><td>Wechselt Waffenhand **Rechts ↔ Links** und dreht alle Waffen-/Messer-/Granaten-Wechsel (`hand&gt;` / `&lt;hand`) mit!</td></tr>
+            <tr><td><span class="k-badge">ALT + V</span></td><td>AUDIO</td><td><span class="cmd-tag" onclick="copyText('r13_clutch_toggle')">r13_clutch_toggle</span></td><td>Schaltet Clutch-Mode (`cl_clutch_mode 1/0`) um (`V` allein = Ingame-Voice Push-To-Talk)</td></tr>
+            <tr><td><span class="k-badge">TASTE M</span></td><td>AUDIO</td><td><span class="cmd-tag" onclick="copyText('r13_mute_toggle')">r13_mute_toggle</span></td><td>**Unsichtbarer lokaler Team-Mute** (`snd_voipvolume 0.0 ↔ 0.5` ohne Mute-Icon im Scoreboard!)</td></tr>
+            <tr><td><span class="k-badge">TASTE G / SPACE+G</span></td><td>GRAFFITI</td><td><span class="cmd-tag" onclick="copyText('+r14_g')">+r14_g</span></td><td>`G` allein = Graffiti-Menü Auswahl offen halten · `SPACE + G` = Fast-Graffiti Instant-Spray</td></tr>
+            <tr><td><span class="k-badge">ALT + PFEILE</span></td><td>CROSSHAIR</td><td><span class="cmd-tag" onclick="copyText('cross_menu')">cm_gou/god/gol/gor</span></td><td>Live Crosshair-Editor: **Hoch**=STD-Form · **Links**=STD-Farbe · **Runter**=ATTAX-Form · **Rechts**=ATTAX-Farbe</td></tr>
+            <tr><td><span class="k-badge">ALT + NUMPAD</span></td><td>TEAM-DROP</td><td><span class="cmd-tag" onclick="copyText('donate_routes_on')">donate_key_84..97</span></td><td>Kauft Waffe/Granate und **wirft sie sofort für Mitspieler ab** (`Num 0` allein = Flash kaufen &amp; droppen)</td></tr>
+            <tr><td><span class="k-badge">NUM (NUMLOCK)</span></td><td>ALLSTAR</td><td><span class="cmd-tag" onclick="copyText('r14_allstar_clip')">r14_allstar_clip</span></td><td>Schreibt automatisch **`say !allstar`** in den All-Chat (Allstar.gg Runden-Clip)</td></tr>
+            <tr><td><span class="k-badge">TAB / T</span></td><td>RADAR</td><td><span class="cmd-tag" onclick="copyText('+radarzoom')">+radarzoom</span></td><td>Radarzoom (`1.3 / 1.0`) + Team-Voice Ducking auf `0.11` + HUD-Spielerfarbe (`12`)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: TASTE J & 2. FUNKTIONSEBENE PFEILTASTEN (INTERAKTIVES DECK)    -->
+  <!-- ===================================================================== -->
+  <section id="tabSens" class="tab-pane">
+    <div class="term-box">
+      <div class="term-box-hdr">
+        <span class="term-box-title">// TASTE J — 2. FUNKTIONSEBENE PFEILTASTEN &amp; AUTOMATISCHE ACTION-SENS (+1 STUFE)</span>
+        <span class="term-box-meta">Y-Scale ist immer fest auf 1.5 verankert</span>
+      </div>
+      <div class="term-box-body">
+        <div class="j-deck">
+          <!-- Left: 7 Sens Steps -->
+          <div>
+            <div style="margin-bottom:8px;color:var(--fg-3);font-size:11px">// PFEIL HOCH / RUNTER — 7 SENS-STUFEN (INKL. [AUS] CROSSHAIR-LOCK):</div>
+            <div class="sens-ladder" id="sensLadder">
+              <div class="sens-step" data-idx="0" onclick="selectSensStep(0)">
+                <span>[AUS] sensmode_off</span>
+                <span>Crosshair 100% FEST (Kein ATTAX-Switch)</span>
+              </div>
+              <div class="sens-step" data-idx="1" onclick="selectSensStep(1)">
+                <span>[1] sensmode0 · Basis 0.25</span>
+                <span>Action-Sens (+1): 0.33 · Y=1.5</span>
+              </div>
+              <div class="sens-step on" data-idx="2" onclick="selectSensStep(2)">
+                <span>[2] sensmode1 · Basis 0.33 (START)</span>
+                <span>Action-Sens (+1): 0.50 · Y=1.5</span>
+              </div>
+              <div class="sens-step" data-idx="3" onclick="selectSensStep(3)">
+                <span>[3] sensmode2 · Basis 0.50</span>
+                <span>Action-Sens (+1): 0.66 · Y=1.5</span>
+              </div>
+              <div class="sens-step" data-idx="4" onclick="selectSensStep(4)">
+                <span>[4] sensmode3 · Basis 0.66</span>
+                <span>Action-Sens (+1): 0.75 · Y=1.5</span>
+              </div>
+              <div class="sens-step" data-idx="5" onclick="selectSensStep(5)">
+                <span>[5] sensmode4 · Basis 0.75</span>
+                <span>Action-Sens (+1): 1.00 · Y=1.5</span>
+              </div>
+              <div class="sens-step" data-idx="6" onclick="selectSensStep(6)">
+                <span>[6] sensmode5 · Basis 1.00</span>
+                <span>Action-Sens (Max): 1.00 · Y=1.5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Arrow Pad -->
+          <div>
+            <div style="text-align:center;margin-bottom:10px;color:var(--fg-2);font-size:12px">
+              Tippe auf die Tasten zur Live-Simulation auf dem Tablet:
+            </div>
+            <div class="arrow-pad">
+              <div></div>
+              <div class="arr-btn" onclick="stepSens(1)">
+                <b>▲ HOCH</b>
+                <span>SENS +1 STUFE</span>
+              </div>
+              <div></div>
+              <div class="arr-btn" id="btnArrLeft" onclick="toggleActionSens('space')">
+                <b>◄ LINKS</b>
+                <span id="lblArrLeft">SPACE +1: AUS</span>
+              </div>
+              <div class="arr-btn" onclick="stepSens(-1)">
+                <b>▼ RUNTER</b>
+                <span>SENS -1 STUFE</span>
+              </div>
+              <div class="arr-btn" id="btnArrRight" onclick="toggleActionSens('q')">
+                <b>► RECHTS</b>
+                <span id="lblArrRight">Q +1: AUS</span>
+              </div>
+            </div>
+            <div style="margin-top:14px">
+              <pre class="console-pre" id="jSimPre">&gt;&gt;&gt; [AUSGEWAEHLT: BASIS-SENS 0.33 (START) | ACTION-SENS (+1 STUFE): 0.50 | Y-SCALE 1.5 FEST] &lt;&lt;&lt;
+&gt;&gt;&gt; [PFEIL RECHTS -&gt; Q-ACTION-SENS: AUS (BASIS-SENS BEI Q)] &lt;&lt;&lt;
+&gt;&gt;&gt; [PFEIL LINKS  -&gt; SPACE-ACTION-SENS: AUS (BASIS-SENS BEI SPACE)] &lt;&lt;&lt;</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: CFG/USER/USER_OPTIONS.CFG (0 / 1 / 2 SCHALTER-ZENTRALE)        -->
+  <!-- ===================================================================== -->
+  <section id="tabOptions" class="tab-pane">
+    <div class="term-box">
+      <div class="term-box-hdr">
+        <span class="term-box-title">// CFG/USER/USER_OPTIONS.CFG — INTERAKTIVER KONFIGURATOR (0 / 1 / 2)</span>
+        <button class="lt-btn pri" onclick="copyGeneratedUserOptions()">📋 KOMPLETTE USER_OPTIONS.CFG KOPIEREN</button>
+      </div>
+      <div class="term-box-body">
+        <div class="grid-3" id="optGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: CROSSHAIR-LABOR (ENDE R12 STANDARD & KLEIN/FETT HELLGRÜN)      -->
+  <!-- ===================================================================== -->
+  <section id="tabCross" class="tab-pane">
+    <div class="term-box">
+      <div class="term-box-hdr">
+        <span class="term-box-title">// R14 PRO CROSSHAIRS — ENDE R12 START-STANDARD &amp; KLEIN/FETT-KLEIN HELLGRÜN OHNE KREIS</span>
+        <span class="term-box-meta">Alle mit Halbschatten (drawoutline 2), außer 1px Vollkreuz (drawoutline 1)</span>
+      </div>
+      <div class="term-box-body">
+        <div class="grid-3">
+          <!-- 1. Ende R12 Standard -->
+          <div class="ch-card on">
+            <div class="opt-top">
+              <span class="opt-name">1. START-STANDARD (ENDE R12)</span>
+              <span class="opt-code">crossuser / ax_r12</span>
+            </div>
+            <div class="ch-preview">
+              <!-- T-Shape + Dot without transparency -->
+              <div style="position:relative;width:60px;height:60px">
+                <div style="position:absolute;left:0;top:29px;width:24px;height:2px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;right:0;top:29px;width:24px;height:2px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;left:29px;bottom:0;width:2px;height:24px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;left:28px;top:28px;width:4px;height:4px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.8)"></div>
+              </div>
+            </div>
+            <div class="opt-desc">
+              <b>STD &amp; ATTAX Start-Standard:</b> Code <code>CSO3bDeu...</code> · Hellgrün (<code>173,242,76</code>) · <b>Kleiner Punkt OHNE Transparenz (<code>A=255</code>)</b> · <b>Halbschatten (<code>drawoutline 2</code>)</b> · <b>OHNE dynamischen Kreis (<code>style 4</code>)</b>.
+            </div>
+            <button class="lt-btn" onclick="copyText('crossuser')">COPY: crossuser</button>
+          </div>
+
+          <!-- 2. Fett-Klein Hellgrün -->
+          <div class="ch-card">
+            <div class="opt-top">
+              <span class="opt-name">2. FETT-KLEIN T (HELLGRÜN)</span>
+              <span class="opt-code">crossdot / cm_a8</span>
+            </div>
+            <div class="ch-preview">
+              <div style="position:relative;width:40px;height:40px">
+                <div style="position:absolute;left:6px;top:18px;width:9px;height:4px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;right:6px;top:18px;width:9px;height:4px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;left:18px;bottom:6px;width:4px;height:9px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+              </div>
+            </div>
+            <div class="opt-desc">
+              <b>STD (<code>cm_n0</code>) &amp; ATTAX (<code>cm_a8</code>):</b> <code>length 3 · thickness 2 · gap 2 · t 1</code> · Hellgrün (<code>173,242,76</code>) · <b>OHNE dynamischen Kreis (<code>style 4</code>)</b> · <b>Halbschatten (<code>drawoutline 2</code>)</b>.
+            </div>
+            <button class="lt-btn" onclick="copyText('cm_n0')">COPY: cm_n0 (STD) / cm_a8 (ATTAX)</button>
+          </div>
+
+          <!-- 3. Klein Kompakt Hellgrün -->
+          <div class="ch-card">
+            <div class="opt-top">
+              <span class="opt-name">3. KLEIN KOMPAKT T (HELLGRÜN)</span>
+              <span class="opt-code">crosscross / cm_a9</span>
+            </div>
+            <div class="ch-preview">
+              <div style="position:relative;width:40px;height:40px">
+                <div style="position:absolute;left:9px;top:18px;width:7px;height:4px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;right:9px;top:18px;width:7px;height:4px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+                <div style="position:absolute;left:18px;bottom:9px;width:4px;height:7px;background:#adf24c;box-shadow:0 0 2px rgba(0,0,0,0.65)"></div>
+              </div>
+            </div>
+            <div class="opt-desc">
+              <b>STD (<code>cm_n1</code>) &amp; ATTAX (<code>cm_a9</code>):</b> <code>length 2 · thickness 2 · gap 1 · t 1</code> · Hellgrün (<code>173,242,76</code>) · <b>OHNE dynamischen Kreis (<code>style 4</code>)</b> · <b>Halbschatten (<code>drawoutline 2</code>)</b>.
+            </div>
+            <button class="lt-btn" onclick="copyText('cm_n1')">COPY: cm_n1 (STD) / cm_a9 (ATTAX)</button>
+          </div>
+
+          <!-- 4. Klein 1px Vollkreuz Hellgrün (Vollschatten extra) -->
+          <div class="ch-card">
+            <div class="opt-top">
+              <span class="opt-name">4. KLEIN 1PX VOLLKREUZ</span>
+              <span class="opt-code">trill / user_ch1</span>
+            </div>
+            <div class="ch-preview">
+              <div style="position:relative;width:40px;height:40px">
+                <div style="position:absolute;left:11px;top:19px;width:6px;height:2px;background:#adf24c;box-shadow:0 0 2px #000"></div>
+                <div style="position:absolute;right:11px;top:19px;width:6px;height:2px;background:#adf24c;box-shadow:0 0 2px #000"></div>
+                <div style="position:absolute;left:19px;top:11px;width:2px;height:6px;background:#adf24c;box-shadow:0 0 2px #000"></div>
+                <div style="position:absolute;left:19px;bottom:11px;width:2px;height:6px;background:#adf24c;box-shadow:0 0 2px #000"></div>
+              </div>
+            </div>
+            <div class="opt-desc">
+              <b>STD (<code>cm_n2</code>) &amp; ATTAX (<code>cm_a10</code>):</b> 1px Vollkreuz (<code>t 0 · len 1 · thick 1</code>) · Hellgrün · <b>OHNE dynamischen Kreis (<code>style 4</code>)</b> · <b>Extra Vollschatten (<code>drawoutline 1</code>)</b>.
+            </div>
+            <button class="lt-btn" onclick="copyText('cm_n2')">COPY: cm_n2 / user_ch1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 6: VIDEO-PRESETS (STANDARD vs. FPS BOOST) & LTE-NETCODE           -->
+  <!-- ===================================================================== -->
+  <section id="tabVideo" class="tab-pane">
+    <div class="grid-2">
+      <div class="term-box">
+        <div class="term-box-hdr">
+          <span class="term-box-title">// VIDEO-PRESETS: STANDARD (AKTUELL) vs. FPS BOOST (VORHER)</span>
+          <span class="term-box-meta">1280×960 · 4:3 Stretched · 143.996 Hz</span>
+        </div>
+        <div class="term-box-body" style="padding:0">
+          <table class="bind-table">
+            <thead>
+              <tr>
+                <th>CS2_VIDEO.TXT KEY</th>
+                <th>STANDARD (opt_video_preset_0)</th>
+                <th>FPS BOOST (opt_video_preset_1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>videocfg_shadow_quality</code></td><td><b style="color:var(--accent)">3 (Sehr Hoch · Volle Gegnerschatten)</b></td><td><b>0 (Niedrig · Max GPU FPS)</b></td></tr>
+              <tr><td><code>videocfg_dynamic_shadows</code></td><td><b style="color:var(--accent)">1 (Alle dynamischen Schatten)</b></td><td><b>1 (Spielerschatten aktiv)</b></td></tr>
+              <tr><td><code>videocfg_texture_detail</code></td><td><b style="color:var(--accent)">2 (Hoch)</b></td><td><b>0 (Niedrig)</b></td></tr>
+              <tr><td><code>r_texturefilteringquality</code></td><td><b style="color:var(--accent)">1 (Bilinear)</b></td><td><b>0 (Schnellste)</b></td></tr>
+              <tr><td><code>r_csgo_cmaa_enable</code></td><td><b style="color:var(--accent)">1 (CMAA2 Aktiv)</b></td><td><b>0 (Aus)</b></td></tr>
+              <tr><td><code>videocfg_parallax_detail</code></td><td><b style="color:var(--accent)">1 (Aktiv)</b></td><td><b>0 (Aus)</b></td></tr>
+              <tr><td><code>shader / particle / ao</code></td><td><code>0 / 0 / 0</code> (Low / Disabled)</td><td><code>0 / 0 / 0</code> (Low / Disabled)</td></tr>
+              <tr><td><code>videocfg_hdr_detail</code></td><td><code>-1</code> (Leistung / Performance)</td><td><code>-1</code> (Leistung / Performance)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="term-box">
+        <div class="term-box-hdr">
+          <span class="term-box-title">// NETCODE &amp; LTE / HOTSPOT PRO-PARAMETER</span>
+          <span class="term-box-meta">Anti-Bufferbloat &amp; GTP-Tunnel Tuning</span>
+        </div>
+        <div class="term-box-body">
+          <pre class="console-pre">// 1. CS2 IN-GAME LTE / LOW-JITTER CONVARS:
+rate "98304"                              // LOW Anti-Bloat (verhindert Modem-Queue-Stau)
+cl_net_buffer_ticks "1"                   // opt_extra_tick_1 (faengt LTE Funk-Jitter ab)
+cl_predict_kill_ragdolls "false"          // opt_ragdolls_kills_0
+mm_dedicated_search_maxping "50"          // Erzwingt naechstes EU/Frankfurt SDR-Relay
+
+// 2. WINDOWS TCP/AFD &amp; MTU STACK:
+MTU = 1420 (bzw. 1380 bei LTE GTP-Tunnel) // 0% Paket-Fragmentierung
+AFD DefaultSendWindow    = 65536 (64 KB)  // Kein Upload-Bufferbloat
+AFD DefaultReceiveWindow = 65536 (64 KB)
+FastSendDatagramThreshold= 1420
+TcpNoDelay = 1 | TcpAckFrequency = 1 | TcpDelAckTicks = 0</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM LIVE TICKER -->
+<footer class="ticker">
+  <span class="ticker-tag">LEETED R14 LIVE</span>
+  <div class="ticker-body">
+    ◆ TASTE I = LIVE-INFO ◆ ALT+I = ANLEITUNG ◆ TASTE J = 2. EBENE PFEILTASTEN (SENS [AUS/0.25..1.00] + Q/SPACE +1 STUFE) ◆ ALT+H = VIEWMODEL ◆ ALT+K = HAND-SWITCH ◆ ALT+B = SPACE-FIRSTJUMP ◆ NUM = !allstar ◆
+  </div>
+</footer>
+
+<div id="toastHost"></div>
+
+<script>
+  // XSS Protection
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function showToast(msg) {
+    const host = document.getElementById('toastHost');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    host.appendChild(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('✓ KOPIERT: ' + txt));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      showToast('✓ KOPIERT: ' + txt);
+    }
+  }
+
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    document.querySelectorAll('#themeSeg button').forEach(b => {
+      b.classList.toggle('on', b.getAttribute('data-th') === th);
+    });
+  }
+
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    if (btn) btn.classList.add('on');
+  }
+
+  function filterTerminal(q) {
+    const query = q.trim().toLowerCase();
+    if (query.length > 0) {
+      openTab('tabBinds', document.querySelectorAll('.tab-btn')[1]);
+    }
+    const rows = document.querySelectorAll('#bindTable tbody tr');
+    rows.forEach(r => {
+      const txt = r.textContent.toLowerCase();
+      r.style.display = (!query || txt.includes(query)) ? '' : 'none';
+    });
+  }
+
+  // Interactive J-Sens Deck
+  const SENS_STEPS = [
+    { cmd: 'sensmode_off', base: 'AUS (Crosshair-Lock)', act: 'AUS', label: '[AUS] CROSSHAIR 100% FEST' },
+    { cmd: 'sensmode0', base: '0.25', act: '0.33', label: '0.25 (ACT: 0.33)' },
+    { cmd: 'sensmode1', base: '0.33', act: '0.50', label: '0.33 (ACT: 0.50)' },
+    { cmd: 'sensmode2', base: '0.50', act: '0.66', label: '0.50 (ACT: 0.66)' },
+    { cmd: 'sensmode3', base: '0.66', act: '0.75', label: '0.66 (ACT: 0.75)' },
+    { cmd: 'sensmode4', base: '0.75', act: '1.00', label: '0.75 (ACT: 1.00)' },
+    { cmd: 'sensmode5', base: '1.00', act: '1.00', label: '1.00 (ACT: 1.00)' }
+  ];
+  let curSensIdx = 2;
+  let actQ = false;
+  let actSp = false;
+
+  function renderSensDeck() {
+    document.querySelectorAll('#sensLadder .sens-step').forEach((el, idx) => {
+      el.classList.toggle('on', idx === curSensIdx);
+    });
+    const s = SENS_STEPS[curSensIdx];
+    document.getElementById('stSens').innerHTML = '<span class="led acc"></span>' + esc(s.label) + ' · Y=1.5';
+    document.getElementById('btnArrRight').classList.toggle('on', actQ);
+    document.getElementById('btnArrLeft').classList.toggle('on', actSp);
+    document.getElementById('lblArrRight').textContent = 'Q +1: ' + (actQ ? 'AN (' + s.act + ')' : 'AUS');
+    document.getElementById('lblArrLeft').textContent  = 'SPACE +1: ' + (actSp ? 'AN (' + s.act + ')' : 'AUS');
+
+    const l1 = curSensIdx === 0
+      ? '>>> [AUSGEWAEHLT: SENS-MODUS AUS | EIGENES CROSSHAIR BLEIBT BEIM & NACH DEM SCHIESSEN 100% FEST!] <<<'
+      : '>>> [AUSGEWAEHLT: BASIS-SENS ' + s.base + ' | ACTION-SENS (+1 STUFE): ' + s.act + ' | Y-SCALE 1.5 FEST] <<<';
+    const l2 = '>>> [PFEIL RECHTS -> Q-ACTION-SENS: ' + (actQ ? 'AN (+1 STUFE = ' + s.act + ' BEI Q)' : 'AUS (BASIS-SENS BEI Q)') + '] <<<';
+    const l3 = '>>> [PFEIL LINKS  -> SPACE-ACTION-SENS: ' + (actSp ? 'AN (+1 STUFE = ' + s.act + ' BEI SPACE)' : 'AUS (BASIS-SENS BEI SPACE)') + '] <<<';
+    document.getElementById('jSimPre').textContent = l1 + '\n' + l2 + '\n' + l3;
+  }
+
+  function selectSensStep(idx) {
+    curSensIdx = idx;
+    renderSensDeck();
+    copyText(SENS_STEPS[idx].cmd);
+  }
+
+  function stepSens(dir) {
+    curSensIdx = (curSensIdx + dir + SENS_STEPS.length) % SENS_STEPS.length;
+    renderSensDeck();
+  }
+
+  function toggleActionSens(which) {
+    if (which === 'q') actQ = !actQ;
+    else actSp = !actSp;
+    renderSensDeck();
+  }
+
+  // Interactive user_options.cfg switches
+  const USER_OPTIONS = [
+    { id: 'opt_alt_sneak_hold', val: 0, max: 1, title: 'A1. ALT + SHIFT Schleichen-Halten', desc: '0=Normal Shift halten · 1=ALT+SHIFT Dauer-Schleichen + SPACE Runmode + Auto-Reset bei Schuss' },
+    { id: 'opt_j_arrow_mode', val: 0, max: 1, title: 'A2. Taste J Pfeiltasten 2. Ebene', desc: '0=J schaltet direkt Sens · 1=J schaltet Pfeiltasten auf 2. Funktionsebene (Hoch/Runter/Rechts/Links)' },
+    { id: 'opt_j_q_sens', val: 0, max: 1, title: 'A3. Q Action-Sens (+1 Stufe)', desc: '0=Basis-Sens bei Q · 1=Automatisch +1 Sens-Stufe solange Q gehalten wird' },
+    { id: 'opt_j_space_sens', val: 0, max: 1, title: 'A4. SPACE Action-Sens (+1 Stufe)', desc: '0=Basis-Sens bei SPACE · 1=Automatisch +1 Sens-Stufe solange SPACE gehalten wird' },
+    { id: 'opt_g_graffiti', val: 0, max: 1, title: 'A5. Taste G Graffiti & SPACE+G Fast', desc: '0=AUS · 1=G öffnet Graffiti-Menü Latch & SPACE+G sprüht sofort Fast-Graffiti' },
+    { id: 'opt_space_firstjump', val: 0, max: 1, title: 'A6. ALT+B Space Erst-Sprung', desc: '0=Nur Space-Wheel auf Mausrad · 1=1. Druck auf SPACE springt sofort + Space-Wheel' },
+    { id: 'opt_hand_left', val: 0, max: 1, title: 'A7. ALT+K Waffenhand-Seite', desc: '0=Rechts (Messer/Nades links) · 1=Links (Messer/Nades rechts — alle Wechsel geswitcht)' },
+    { id: 'opt_viewmodel', val: 0, max: 2, title: 'A8. ALT+H Start-Viewmodel', desc: '0=Jetzt/User (user_modelview.cfg) · 1=PROVIEW (FOV 68) · 2=TRILLVIEW (FOV 65)' },
+    { id: 'opt_extra_tick', val: 0, max: 2, title: 'B1. Extra Tick (cl_net_buffer_ticks)', desc: '0=0 Ticks (Direkt/LAN) · 1=1 Tick (LTE/Jitter-Schutz) · 2=2 Ticks (Packet-Loss)' },
+    { id: 'opt_ragdolls_kills', val: 0, max: 1, title: 'B2. Ragdolls Kills Prediction', desc: '0=false (Server-Ragdolls) · 1=true (Client-Kill-Prediction)' },
+    { id: 'opt_kontrast_verdeckung', val: 0, max: 1, title: 'B3. Kontrast & Umgebungsverdeckung', desc: '0=AUS (Klare Sicht & Max FPS) · 1=AN (r_player_visibility_mode 1 & AO 1)' },
+    { id: 'opt_nvidia_reflex', val: 0, max: 2, title: 'B4. NVIDIA Reflex Low Latency', desc: '0=AUS · 1=Aktiviert · 2=Aktiviert + Turbo (Boost)' },
+    { id: 'opt_hfr_hdr', val: 0, max: 1, title: 'B5. HFR / HDR Detail', desc: '0=Leistung (videocfg_hdr_detail -1) · 1=Qualität (videocfg_hdr_detail 3)' },
+    { id: 'opt_video_preset', val: 0, max: 1, title: 'B6. Video-Preset (STD vs. FPS BOOST)', desc: '0=STANDARD (Aktuelle Settings: Shadow 3, Tex 2, CMAA2 1) · 1=FPS BOOST (Shadow 0, Tex 0)' },
+    { id: 'opt_attax', val: 1, max: 1, title: 'C1. ATTAX Schuss-Crosshair', desc: '0=Normal-Crosshair beim Schuss behalten · 1=Separates ATTAX-Crosshair beim Feuern' },
+    { id: 'opt_hud_state', val: 1, max: 1, title: 'C4. Dynamischer HUD-Farbwechsel', desc: '0=Immer Weiß · 1=Weiß in Ruhe, Rot beim Schuss/SPACE, Teamfarbe bei ALT/TAB' },
+    { id: 'opt_move_volume', val: 1, max: 1, title: 'C5. Schritt-Boost Ducken/Schleichen', desc: '0=Konstant 0.33 · 1=Boostet Master-Volume auf 0.66 beim Ducken & Schleichen' },
+    { id: 'opt_drop_fallback', val: 1, max: 1, title: 'C10. CapsLock Bomben-Drop Fallback', desc: '0=Nur C4 droppen · 1=Wirft Smoke/Decoy/Flash ab, wenn keine C4 im Inventar' }
+  ];
+
+  function renderUserOptions() {
+    const grid = document.getElementById('optGrid');
+    grid.innerHTML = USER_OPTIONS.map((o, idx) => {
+      const cmd = o.id + '_' + o.val;
+      let btns = '';
+      for (let v = 0; v <= o.max; v++) {
+        btns += '<button class="' + (o.val === v ? 'on' : '') + '" onclick="setOptVal(' + idx + ',' + v + ')">_' + v + '</button>';
+      }
+      return '<div class="opt-card ' + (o.val > 0 ? 'active-opt' : '') + '">' +
+        '<div class="opt-top">' +
+          '<span class="opt-name">' + esc(o.title) + '</span>' +
+          '<span class="opt-code">' + esc(cmd) + '</span>' +
+        '</div>' +
+        '<div class="opt-desc">' + esc(o.desc) + '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px">' +
+          '<div class="lt-seg">' + btns + '</div>' +
+          '<button class="lt-btn" onclick="copyText(\'' + esc(cmd) + '\')">COPY</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function setOptVal(idx, val) {
+    USER_OPTIONS[idx].val = val;
+    renderUserOptions();
+    if (USER_OPTIONS[idx].id === 'opt_video_preset') {
+      document.getElementById('stVideo').innerHTML = '<span class="led"></span>' + (val === 1 ? 'FPS BOOST (1280×960)' : 'STANDARD (1280×960)');
+    }
+    if (USER_OPTIONS[idx].id === 'opt_extra_tick') {
+      document.getElementById('stNet').innerHTML = '<span class="led"></span>LOW 98304 · ' + val + ' TICKS';
+    }
+  }
+
+  function copyGeneratedUserOptions() {
+    const lines = [
+      '// LEETED R14 PRO — GENERIERTE USER_OPTIONS.CFG (VOM TABLET TERMINAL)',
+      ...USER_OPTIONS.map(o => '//#info (' + o.id + '_' + o.val + ' | ' + o.title + ')\n' + o.id + '_' + o.val),
+      'sensitivity_y_scale 1.5',
+      SENS_STEPS[curSensIdx].cmd
+    ].join('\n');
+    copyText(lines);
+  }
+
+  renderUserOptions();
+</script>
+</body>
+</html>
