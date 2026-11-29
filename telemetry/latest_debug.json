@@ -1,49 +1,140 @@
 ﻿{
-    "timestamp":  "2026-11-29 06:47:21",
+    "timestamp":  "2026-11-29 07:38:27",
     "version":  "1.33.007.77*_testphase-001[ALPHA] (Jan 2027)",
     "targetRelease":  "1.33.007.77*",
     "account":  "52645",
     "persona":  "𝕭𝖎𝖌𝖒𝖆иツ",
-    "note":  "Silent Auto-Debug Telemetry verified \u0026 active",
+    "note":  "Silent Diagnostic Telemetry from FINAL MASTER",
     "state":  {
                   "version":  "1.33.007.77*_testphase-001[ALPHA] (Jan 2027)",
                   "targetRelease":  "1.33.007.77*",
-                  "timestamp":  "2026-11-29 06:47:18",
+                  "timestamp":  "2026-11-29 07:38:22",
                   "activeSteamId":  "52645",
                   "personaName":  "𝕭𝖎𝖌𝖒𝖆иツ",
                   "steamId64":  "76561197960318373",
                   "rate":  "LOW",
-                  "ttl":  58,
+                  "ttl":  57,
                   "threads":  12,
                   "pinned":  true,
-                  "launchOptions":  "-high -threads 12 -novid -freq 143 +fps_max 999 +exec valve.rc",
+                  "launchOptions":  "-high -threads 12 -novid -freq 999 +fps_max 999 +exec valve.rc",
                   "resolution":  "1280x960",
                   "displayMode":  "FULL",
-                  "videoPreset":  "STD",
-                  "customProfile":  "PRO_STD",
-                  "customChecks":  "mtu_ttl,cs2rate,netstack,tcp_ports,cplmouse,power,park,usb,hib,hags,msi,nv_lowlat,gpuprio,dvr,gamemode,sysresp,cs2prio,svctrim,bgapps,vfx,wupause,hpet,r14_zerobind,r14_lowlatsleep,r14_vidpreset,lte_qos",
+                  "videoPreset":  "BOOST",
+                  "customProfile":  "FPS_BOOST",
+                  "customChecks":  "cplmouse,power,park,usb,hib,hags,msi,nv_lowlat,gpuprio,dvr,gamemode,sysresp,cs2prio,svctrim,bgapps,vfx,r14_zerobind,r14_lowlatsleep,r14_vidpreset",
                   "debugSilent":  true,
                   "journal":  {
-                                  "wasWar":  "R14 PRO (1.33.007.77*_testphase-001[ALPHA]) geladen · Ende-R12 Crosshair \u0026 Zero-Bind aktiv",
-                                  "wasIst":  "100% Pro-Zustand · Rate LOW 98304 · Video STANDARD (1280x960) · Mouse 1:1 SPI=[0,0,0]",
-                                  "wasMuss":  "Watchdog \u0026 Silent-Git-Snapshot halten Einstellungen auch bei Stromausfall/Reboot synchron",
-                                  "schritte":  "1. Auto-Resume aus Crash-Journal -\u003e 2. Git-Vault Sync (Account 52645) -\u003e 3. CS2 Ready"
+                                  "wasWar":  "Check dyntick -\u003e AN",
+                                  "wasIst":  "Profil gewechselt auf FPS_BOOST (19 Checks aktiv)",
+                                  "wasMuss":  "Crash-Safe Journal \u0026 Git-Vault halten Stand bei Stromausfall/Reboot fest",
+                                  "schritte":  "Sofort einsatzbereit (Auto-Resume \u0026 Zero-Bind 0ms SDL aktiv)"
                               }
               },
     "gitHistory":  {
-                       "headHash":  "3d0ca67",
+                       "headHash":  "2f4fc2c",
                        "curIndex":  0,
-                       "total":  2,
+                       "total":  15,
                        "commits":  [
                                        {
                                            "index":  0,
-                                           "hash":  "3d0ca67",
-                                           "date":  "29.11 06:47",
-                                           "subject":  "debug(telemetry): Silent Auto-Debug Telemetry verified \u0026 active",
+                                           "hash":  "2f4fc2c",
+                                           "date":  "29.11 07:38",
+                                           "subject":  "debug(telemetry): Silent Diagnostic Telemetry from FINAL MASTER",
                                            "current":  true
                                        },
                                        {
                                            "index":  1,
+                                           "hash":  "bc43721",
+                                           "date":  "29.11 07:38",
+                                           "subject":  "debug(telemetry): Silent Diagnostic Telemetry from FINAL MASTER",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  2,
+                                           "hash":  "86da0e0",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version 8547650",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  3,
+                                           "hash":  "b1ea4e7",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version a88a7d8",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  4,
+                                           "hash":  "8547650",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version d9455bc",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  5,
+                                           "hash":  "a88a7d8",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version c9a1654",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  6,
+                                           "hash":  "d9455bc",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version 7fcd986",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  7,
+                                           "hash":  "c9a1654",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version f5978a6",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  8,
+                                           "hash":  "7fcd986",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version d47cfd3",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  9,
+                                           "hash":  "f5978a6",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version e2e3edd",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  10,
+                                           "hash":  "d47cfd3",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version aaa096e",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  11,
+                                           "hash":  "e2e3edd",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version 3d0ca67",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  12,
+                                           "hash":  "aaa096e",
+                                           "date":  "29.11 06:48",
+                                           "subject":  "timemachine(switch): rolled to version d78d52b",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  13,
+                                           "hash":  "3d0ca67",
+                                           "date":  "29.11 06:47",
+                                           "subject":  "debug(telemetry): Silent Auto-Debug Telemetry verified \u0026 active",
+                                           "current":  false
+                                       },
+                                       {
+                                           "index":  14,
                                            "hash":  "d78d52b",
                                            "date":  "29.11 06:47",
                                            "subject":  "v1.33.007.77*_testphase-001[ALPHA] Baseline (PRO_STD)",
