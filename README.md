@@ -1,4 +1,11 @@
-﻿# ⚡ [1. DIREKT-DOWNLOAD: 4poxxx_CS2_RESCUE.bat (WIN 10 & WIN 11)](https://github.com/7IKED/4poxxx/releases/download/v1.33.007.77-alpha001/4poxxx_CS2_RESCUE.bat)
+﻿> **NEUER OFFIZIELLER NACHFOLGER — `LEETERM[WEB]™*` (`1.33.007.77*_testphase-001[ALPHA]`):**
+> - **Web Terminal, DuckDB & Taktik-Board:** [`7IKED/LEETERM-WEB-TM`](https://github.com/7IKED/LEETERM-WEB-TM) · Live Pages: https://7iked.github.io/LEETERM-WEB-TM/
+> - **CS2 R14 PRO Config & Desktop Optimizer (`GAME MODE`):** [`7IKED/LEETED-R14-PRO`](https://github.com/7IKED/LEETED-R14-PRO)
+> - **Brand Suite (GSI · Demo Parser):** [`7IKED/LEETED-BRAND-SUITE`](https://github.com/7IKED/LEETED-BRAND-SUITE)
+
+---
+
+# ⚡ [1. DIREKT-DOWNLOAD: 4poxxx_CS2_RESCUE.bat (WIN 10 & WIN 11)](https://github.com/7IKED/4poxxx/releases/download/v1.33.007.77-alpha001/4poxxx_CS2_RESCUE.bat)
 # 📱 [2. DIREKT-DOWNLOAD: LEETED NANO APP (.APK FÜR ANDROID / TABLET)](https://github.com/7IKED/4poxxx/releases/download/v1.33.007.77-alpha001/LEETED_NANO_APP_v1.33.007.77_alpha001.apk)
 # 🌐 [3. LEETED NANO APP LIVE ÖFFNEN (SMART-QR / WEB-APP / APPSTORE FALLBACK)](https://7iked.github.io/4poxxx/?qr=1)
 
